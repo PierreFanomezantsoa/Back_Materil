@@ -1,17 +1,19 @@
-// create-admin.dto.ts
-import { IsEmail, IsString, MinLength } from 'class-validator';
+import { IsString, IsEmail, MinLength } from 'class-validator';
 
 export class CreateAdminDto {
-  @IsString() nom: string;
-  @IsString() telephone: string;
-  @IsEmail() email: string;
-  @IsString() @MinLength(6) password: string;
-  @IsString() adresse: string;
-}
+  @IsString()
+  nom: string;
 
-// login-admin.dto.ts
+  @IsString()
+  telephone: string;
 
-export class LoginAdminDto {
-  @IsEmail() email: string;
-  @IsString() password: string;
+  @IsString()
+  adresse: string;
+
+  @IsEmail()
+  email: string;
+
+  @IsString()
+  @MinLength(6)
+  password: string;
 }

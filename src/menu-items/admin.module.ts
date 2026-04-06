@@ -1,18 +1,15 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Admin } from './entities/Admin.entity';
+import { Admin } from './entities/admin.entity';
 import { AdminService } from './services/admin.service';
 import { AdminController } from './controllers/admin.controller';
 import { JwtModule } from '@nestjs/jwt';
 
-
 @Module({
   imports: [
     TypeOrmModule.forFeature([Admin]),
-
     JwtModule.register({
-      global: true,
-      secret: 'SECRET_KEY_123',       // mets ta clé dans .env normalement
+      secret: 'SECRET_KEY_ADMIN', // à mettre en .env
       signOptions: { expiresIn: '1d' },
     }),
   ],

@@ -1,39 +1,37 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import * as bcrypt from 'bcryptjs';
-import { Admin } from '../entities/Admin.entity';
+import { Admin } from '../entities/admin.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateAdminDto } from '../dto/create-admin.dto';
+import { LoginAdminDto } from '../dto/login-admin.dto';
+import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AdminService {
   constructor(
-    @InjectRepository(Admin)
-    private repo: Repository<Admin>,
+    @InjectRepository(Admin) private adminRepo: Repository<Admin>,
     private jwtService: JwtService,
   ) {}
 
-  async register(data: any) {
-    const hashed = await bcrypt.hash(data.password, 10);
-
-    const admin = this.repo.create({
-      ...data,
-      password: hashed,
-    });
-
-    return this.repo.save(admin);
+  async register(dto: CreateAdminDto) {
+    const hashedPassword = await bcrypt.hash(dto.password, 10);
+    const admin = this.adminRepo.create({ ...dto, password: hashedPassword });
+    return this.adminRepo.save(admin);
   }
 
-  async login(email: string, password: string) {
-    const admin = await this.repo.findOne({ where: { email } });
+  async login(dto: LoginAdminDto) {
+    const admin = await this.adminRepo.findOne({ where: { email: dto.email } });
+    if (!admin) throw new UnauthorizedException('Email ou mot de passe incorrect');
 
-    if (!admin) throw new UnauthorizedException('Email incorrect');
+    const passwordValid = await bcrypt.compare(dto.password, admin.password);
+    if (!passwordValid) throw new UnauthorizedException('Email ou mot de passe incorrect');
 
-    const isMatch = await bcrypt.compare(password, admin.password);
-    if (!isMatch) throw new UnauthorizedException('Mot de passe incorrect');
+    const payload = { id: admin.id, email: admin.email };
+    return { token: this.jwtService.sign(payload) };
+  }
 
-    const token = await this.jwtService.signAsync({ id: admin.id, email });
-
-    return { token, admin };
+  async validateAdmin(id: number) {
+    return this.adminRepo.findOne({ where: { id } });
   }
 }

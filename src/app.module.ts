@@ -4,22 +4,25 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
 import { ServeStaticModule } from '@nestjs/serve-static';
+import { ConfigModule } from '@nestjs/config';
 
-import { MenuItemModule } from './menu-items/menu-item.module';
-import { CommandeModule } from './menu-items/commande.module';
+import { MaterielModule } from './menu-items/materiel.module';
 import { AdminModule } from './menu-items/admin.module';
-import { SocketModule } from './menu-items/socket.module';
-import { PublicationModule } from './menu-items/publication.module';
 
 @Module({
    imports: [
-     TypeOrmModule.forRoot({
+     // configuration module must be first so other imports can rely on env variables
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: ['.env'],
+    }),
+    TypeOrmModule.forRoot({
         type: 'postgres',
         host: 'localhost',
         port: 5432,
         username: 'postgres',
         password: '0701',
-        database: 'kiosque',
+        database: 'materiel',
         autoLoadEntities: true,
         synchronize: true,
      }),
@@ -34,11 +37,8 @@ import { PublicationModule } from './menu-items/publication.module';
         serveRoot: '/uploads/menus',
      }),
 
-   MenuItemModule,
-   CommandeModule,
+   MaterielModule,
    AdminModule,
-   SocketModule,
-   PublicationModule,
  ],
 })
 export class AppModule {}

@@ -1,22 +1,28 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
-@Entity('admin')
+@Entity('admins')
 export class Admin {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'varchar', length: 100 })
+  @Column({ length: 100 })
   nom: string;
 
-  @Column({ type: 'varchar', length: 200 })
+  @Column({ length: 20 })
   telephone: string;
 
-  @Column({ type: 'varchar', length: 200, unique: true })
+  @Column({ length: 255 })
+  adresse: string;
+
+  @Column({ unique: true })
   email: string;
 
-  @Column({ type: 'varchar', length: 200 })
-  password: string;
+  @Column()
+  password: string; // hashé
 
-  @Column({ type: 'varchar', length: 50 })
-  adresse: string;
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
 }

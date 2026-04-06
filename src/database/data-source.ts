@@ -9,7 +9,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       port: 5432,
       username: 'postgres',
       password: 'admin',
-      database: 'kiosque_db',
+      database: 'materiel',
       autoLoadEntities: true,
       synchronize: true, // ⚠️ en prod mettre false
     }),
