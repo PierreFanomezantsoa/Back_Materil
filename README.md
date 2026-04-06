@@ -1,6 +1,16 @@
 # pour configuration database sur app.module.ts 
 
 changer  : 
+TypeOrmModule.forRoot({
+        type: 'postgres',
+        host: 'localhost',
+        port: 5432,
+        username: 'postgres',
+        password: '', // Mot de passe base de donnée 
+        database: 'materiel',
+        autoLoadEntities: true,
+        synchronize: true,
+     }),
 
 
 
